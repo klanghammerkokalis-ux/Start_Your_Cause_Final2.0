@@ -97,7 +97,8 @@ test('organic acquisition pages are indexable and linked', () => {
     'nonprofit-board-meeting-agenda-template',
     'nonprofit-organizational-meeting-minutes-template',
     'form-1023-27-month-deadline',
-    'illinois-charitable-registration-before-fundraising'
+    'illinois-charitable-registration-before-fundraising',
+    'can-nonprofit-board-members-be-paid'
   ];
   const sitemap = fs.readFileSync('sitemap.xml', 'utf8');
   const redirects = fs.readFileSync('netlify.toml', 'utf8');
@@ -110,6 +111,19 @@ test('organic acquisition pages are indexable and linked', () => {
     assert.match(redirects, new RegExp(`from = "/${slug}"`));
     assert.match(resources, new RegExp(`href="/${slug}"`));
   }
+});
+
+test('board compensation guide requires reasonableness and disinterested approval', () => {
+  const page = fs.readFileSync('can-nonprofit-board-members-be-paid.html', 'utf8');
+  assert.match(page, /including service as a director/);
+  assert.match(page, /Reasonable compensation is the limit/);
+  assert.match(page, /should not vote on that compensation/);
+  assert.match(page, /comparability information/);
+  assert.match(page, /rebuttable presumption/);
+  assert.match(page, /corporate directors are considered independent contractors/);
+  assert.match(page, /do not set compensation/);
+  assert.match(page, /G-BE983T68NN/);
+  assert.match(page, /data-slug="can-nonprofit-board-members-be-paid"/);
 });
 
 test('Form 1023 deadline calculator counts 27 months after the formation month', () => {
