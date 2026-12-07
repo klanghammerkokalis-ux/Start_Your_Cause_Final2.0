@@ -153,6 +153,11 @@
   status = 200
 
 [[redirects]]
+  from = "/can-illinois-nonprofit-board-meet-virtually"
+  to = "/can-illinois-nonprofit-board-meet-virtually.html"
+  status = 200
+
+[[redirects]]
   from = "/nonprofit-conflict-of-interest-policy"
   to = "/nonprofit-conflict-of-interest-policy.html"
   status = 200

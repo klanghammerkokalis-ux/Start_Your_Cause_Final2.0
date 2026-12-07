@@ -310,3 +310,21 @@ test('all 13 documents generate for every supported state and territory', () => 
     }
   }
 });
+
+test('Illinois virtual board meeting guide is sourced, tracked, and indexable', () => {
+  const guide = fs.readFileSync('can-illinois-nonprofit-board-meet-virtually.html', 'utf8');
+  const resources = fs.readFileSync('resources.html', 'utf8');
+  const sitemap = fs.readFileSync('sitemap.xml', 'utf8');
+  const redirects = fs.readFileSync('netlify.toml', 'utf8');
+  assert.match(guide, /Section 108\.15\(c\)/);
+  assert.match(guide, /Section 108\.45/);
+  assert.match(guide, /all directors entitled to vote/i);
+  assert.match(guide, /G-BE983T68NN/);
+  assert.match(guide, /data-track="virtual_meeting_primary_cta"/);
+  assert.match(guide, /author.*Organization.*Start Your Cause/);
+  assert.match(guide, /does not.*submit government filings/i);
+  assert.doesNotMatch(guide, /Kristin|Kokalis|SHRM|PMP/i);
+  assert.match(resources, /href="\/can-illinois-nonprofit-board-meet-virtually"/);
+  assert.match(sitemap, /can-illinois-nonprofit-board-meet-virtually/);
+  assert.match(redirects, /from = "\/can-illinois-nonprofit-board-meet-virtually"/);
+});
