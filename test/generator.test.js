@@ -310,3 +310,22 @@ test('all 13 documents generate for every supported state and territory', () => 
     }
   }
 });
+
+test('nonprofit sales guide is sourced, tracked, bounded, and indexable', () => {
+  const guide = fs.readFileSync('can-a-nonprofit-sell-products-or-services.html', 'utf8');
+  const resources = fs.readFileSync('resources.html', 'utf8');
+  const sitemap = fs.readFileSync('sitemap.xml', 'utf8');
+  const redirects = fs.readFileSync('netlify.toml', 'utf8');
+  assert.match(guide, /trade or business/i);
+  assert.match(guide, /regularly carried on/i);
+  assert.match(guide, /not substantially related/i);
+  assert.match(guide, /\$1,000 or more.*gross income/i);
+  assert.match(guide, /G-BE983T68NN/);
+  assert.match(guide, /data-track="nonprofit_sales_primary_cta"/);
+  assert.match(guide, /author.*Organization.*Start Your Cause/);
+  assert.match(guide, /does not classify revenue.*submit state or IRS filings/i);
+  assert.doesNotMatch(guide, /Kristin|Kokalis|SHRM|PMP|Waybridge/i);
+  assert.match(resources, /href="\/can-a-nonprofit-sell-products-or-services"/);
+  assert.match(sitemap, /can-a-nonprofit-sell-products-or-services/);
+  assert.match(redirects, /from = "\/can-a-nonprofit-sell-products-or-services"/);
+});
