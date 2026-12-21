@@ -28,6 +28,11 @@
   status = 200
 
 [[redirects]]
+  from = "/can-a-nonprofit-give-scholarships-to-individuals"
+  to = "/can-a-nonprofit-give-scholarships-to-individuals.html"
+  status = 200
+
+[[redirects]]
   from = "/nonprofit-startup-cost-calculator"
   to = "/nonprofit-startup-cost-calculator.html"
   status = 200

@@ -310,3 +310,22 @@ test('all 13 documents generate for every supported state and territory', () => 
     }
   }
 });
+
+test('scholarship guide is sourced, tracked, bounded, and indexable', () => {
+  const guide = fs.readFileSync('can-a-nonprofit-give-scholarships-to-individuals.html', 'utf8');
+  const resources = fs.readFileSync('resources.html', 'utf8');
+  const sitemap = fs.readFileSync('sitemap.xml', 'utf8');
+  const redirects = fs.readFileSync('netlify.toml', 'utf8');
+  assert.match(guide, /charitable class/i);
+  assert.match(guide, /objective and nondiscriminatory/i);
+  assert.match(guide, /Schedule H/);
+  assert.match(guide, /Form 8940/);
+  assert.match(guide, /G-BE983T68NN/);
+  assert.match(guide, /data-track="scholarship_primary_cta"/);
+  assert.match(guide, /author.*Organization.*Start Your Cause/);
+  assert.match(guide, /does not design or approve scholarship procedures.*submit state or IRS filings/i);
+  assert.doesNotMatch(guide, /Kristin|Kokalis|SHRM|PMP|Waybridge/i);
+  assert.match(resources, /href="\/can-a-nonprofit-give-scholarships-to-individuals"/);
+  assert.match(sitemap, /can-a-nonprofit-give-scholarships-to-individuals/);
+  assert.match(redirects, /from = "\/can-a-nonprofit-give-scholarships-to-individuals"/);
+});
